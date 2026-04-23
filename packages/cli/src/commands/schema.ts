@@ -17,21 +17,37 @@ const AVAILABLE = [
 	"status",
 ] as const
 
+const ALIASES: Record<string, (typeof AVAILABLE)[number]> = {
+	vehiculo: "vehiculo-consulta",
+	vehicle: "vehiculo-consulta",
+	tramite: "tramite-status",
+	titulo: "tramite-status",
+	partida: "partida-get",
+	publicidad: "publicidad-solicitar",
+	empresa: "empresa-poderes",
+	poderes: "empresa-poderes",
+	audit: "audit-entry",
+}
+
 export function createSchemaCommand(): Command {
 	return new Command("schema")
 		.description("Print JSON schema for commands and outputs")
 		.argument("<resource>", `resource: ${AVAILABLE.join(", ")}`)
 		.action((resource: string, _, cmd) => {
 			const flags = parseGlobalFlags(cmd.parent?.opts())
-			if (!AVAILABLE.includes(resource as (typeof AVAILABLE)[number])) {
+			const canonical = ALIASES[resource] ?? resource
+			if (!AVAILABLE.includes(canonical as (typeof AVAILABLE)[number])) {
 				throw new AppError("VALIDATION", {
 					name: "ValidationError",
 					human: `Unknown schema: ${resource}`,
-					hint: `Available schemas: ${AVAILABLE.join(", ")}`,
+					hint: [
+						`Available schemas: ${AVAILABLE.join(", ")}`,
+						`Aliases: ${Object.keys(ALIASES).join(", ")}`,
+					].join(". "),
 				})
 			}
 			const schema = JSON.parse(
-				readFileSync(join(import.meta.dir, "..", "schemas", `${resource}.json`), "utf8"),
+				readFileSync(join(import.meta.dir, "..", "schemas", `${canonical}.json`), "utf8"),
 			)
 			emit(schema, flags, (value) => {
 				process.stdout.write(`${color.bold(value.title)}\n`)
@@ -42,7 +58,7 @@ export function createSchemaCommand(): Command {
 			emitNextSteps(
 				[
 					{
-						command: `sunarp-cli ${commandForResource(resource)} --help`,
+						command: `sunarp-cli ${commandForResource(canonical)} --help`,
 						description: "inspect command flags",
 					},
 				],
