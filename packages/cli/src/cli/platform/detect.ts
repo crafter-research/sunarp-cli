@@ -3,11 +3,12 @@ import { platform } from "node:os"
 
 let wslCache: boolean | null = null
 
-export type OutputMode = "human" | "json"
+export type OutputMode = "human" | "json" | "ndjson"
 
 export type EmitOptions = {
 	json?: boolean
 	quiet?: boolean
+	output?: "json" | "ndjson" | "table"
 }
 
 export function isWsl(): boolean {
@@ -55,6 +56,9 @@ export function hasCommand(cmd: string): boolean {
 }
 
 export function detectMode(opts: EmitOptions = {}): OutputMode {
+	if (opts.output === "table") return "human"
+	if (opts.output === "ndjson") return "ndjson"
+	if (opts.output === "json") return "json"
 	if (opts.json === true) return "json"
 	if (process.env.NO_JSON === "1") return "human"
 	if (!process.stdout.isTTY) return "json"

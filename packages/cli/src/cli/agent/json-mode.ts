@@ -6,6 +6,18 @@ export { detectMode, type EmitOptions, type OutputMode as Mode, shouldColor }
 export function emit<T>(value: T, opts: EmitOptions = {}, humanRender?: (value: T) => void): void {
 	const mode = detectMode(opts)
 	if (mode === "json") {
+		if (opts.output === "json") {
+			process.stdout.write(`${JSON.stringify(value)}\n`)
+			return
+		}
+		if (Array.isArray(value)) {
+			for (const item of value) process.stdout.write(`${JSON.stringify(item)}\n`)
+		} else {
+			process.stdout.write(`${JSON.stringify(value)}\n`)
+		}
+		return
+	}
+	if (mode === "ndjson") {
 		if (Array.isArray(value)) {
 			for (const item of value) process.stdout.write(`${JSON.stringify(item)}\n`)
 		} else {
