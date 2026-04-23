@@ -11,7 +11,7 @@ export function mountHelp(program: Command): void {
 		formatHelp: (cmd, helper) => {
 			const lines: string[] = []
 			if (cmd === program) {
-				printBanner(pkg.version)
+				printBanner(pkg.version, true)
 			}
 			lines.push(color.bold("USAGE"))
 			lines.push(`  ${color.accent(helper.commandUsage(cmd))}`)

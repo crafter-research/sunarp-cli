@@ -2,7 +2,7 @@ import pc from "picocolors"
 
 export const color = {
 	bold: pc.bold,
-	accent: (s: string) => pc.cyan(s),
+	accent: (s: string) => pc.blue(s),
 	info: pc.blue,
 	muted: pc.gray,
 	dim: pc.dim,
