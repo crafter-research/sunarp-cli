@@ -7,7 +7,12 @@ import { appendAudit } from "../cli/safety/audit-log.ts"
 import { sunarpFetch } from "../lib/http.ts"
 import { color } from "../lib/ui/color.ts"
 import { now, requestId } from "../utils/id.ts"
-import { normalizeAnio, normalizeOficina, normalizeTitulo } from "../validation/input.ts"
+import {
+	normalizeAnio,
+	normalizeChoice,
+	normalizeOficina,
+	normalizeTitulo,
+} from "../validation/input.ts"
 import { applyFields } from "../workflows/common.ts"
 import { PORTALS } from "../workflows/portals.ts"
 
@@ -31,6 +36,11 @@ export function createTramiteCommand(): Command {
 				const oficinaRaw = readParam(params, opts, "oficina")
 				const oficina = oficinaRaw ? normalizeOficina(oficinaRaw) : null
 				const anio = normalizeAnio(readParam(params, opts, "anio") ?? inferYear(numeroTitulo))
+				normalizeChoice(readParam(params, opts, "source"), "source", [
+					"auto",
+					"siguelo",
+					"sigueloplus",
+				] as const)
 				const id = requestId()
 				const started = Date.now()
 				const fetched = flags.dryRun ? null : await sunarpFetch(PORTALS.sigueloPlus)

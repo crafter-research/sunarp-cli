@@ -2,6 +2,7 @@ import { Command } from "commander"
 import { emit } from "../cli/agent/json-mode.ts"
 import { emitNextSteps } from "../cli/agent/next-steps.ts"
 import { parseParams, readParam } from "../cli/foundation/argv.ts"
+import { AppError } from "../cli/foundation/error-map.ts"
 import { parseGlobalFlags } from "../cli/foundation/global-flags.ts"
 import { appendAudit } from "../cli/safety/audit-log.ts"
 import { color } from "../lib/ui/color.ts"
@@ -32,9 +33,11 @@ export function createPublicidadCommand(): Command {
 				const flags = parseGlobalFlags({ ...parent, ...opts, dryRun: true })
 				const params = parseParams(opts.params)
 				const tipo = readParam(params, opts, "tipo")
-				if (!tipo || !TYPES.includes(tipo as (typeof TYPES)[number])) {
-					throw Object.assign(new Error(`Invalid tipo. Use: ${TYPES.join(", ")}`), {
-						code: "VALIDATION",
+				if (tipo && !TYPES.includes(tipo as (typeof TYPES)[number])) {
+					throw new AppError("VALIDATION", {
+						name: "ValidationError",
+						human: `Invalid tipo: ${tipo}`,
+						hint: `Use one of: ${TYPES.join(", ")}`,
 					})
 				}
 				const partidaRaw = readParam(params, opts, "partida")
@@ -50,6 +53,13 @@ export function createPublicidadCommand(): Command {
 					if (field === "oficina") return !oficina
 					return false
 				})
+				if (missing.length) {
+					throw new AppError("VALIDATION", {
+						name: "ValidationError",
+						human: `Missing required flags: ${missing.join(", ")}`,
+						hint: "Use --tipo, --partida, and --oficina. Example: sunarp-cli publicidad solicitar --tipo vigencia-poder --partida 11012345 --oficina lima --dry-run",
+					})
+				}
 				const id = requestId()
 				const payload = {
 					ok: true,

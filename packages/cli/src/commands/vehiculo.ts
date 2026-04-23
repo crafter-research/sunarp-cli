@@ -8,7 +8,7 @@ import { assertAllowed } from "../cli/safety/trust-ladder.ts"
 import { hasCaptchaSignal, sunarpFetch } from "../lib/http.ts"
 import { color } from "../lib/ui/color.ts"
 import { now, requestId } from "../utils/id.ts"
-import { normalizePlaca, redactPlaca } from "../validation/input.ts"
+import { normalizeChoice, normalizePlaca, redactPlaca } from "../validation/input.ts"
 import { applyFields, legalEnvelope } from "../workflows/common.ts"
 import { PORTALS } from "../workflows/portals.ts"
 
@@ -25,6 +25,11 @@ export function createVehiculoCommand(): Command {
 				const flags = parseGlobalFlags({ ...parent, ...opts })
 				const params = parseParams(opts.params)
 				const placa = normalizePlaca(readParam(params, opts, "placa"))
+				normalizeChoice(readParam(params, opts, "source"), "source", [
+					"auto",
+					"consulta-vehicular",
+					"manual",
+				] as const)
 				assertAllowed("read-only-regulated", flags.purpose)
 				const id = requestId()
 				const started = Date.now()

@@ -72,6 +72,20 @@ export function normalizeAnio(value: string | undefined): string | null {
 	return value
 }
 
+export function normalizeChoice<T extends readonly [string, ...string[]]>(
+	value: string | undefined,
+	name: string,
+	allowed: T,
+): T[number] {
+	const choice = value ?? allowed[0]
+	if ((allowed as readonly string[]).includes(choice)) return choice as T[number]
+	throw new AppError("VALIDATION", {
+		name: "ValidationError",
+		human: `Invalid ${name}: ${choice}`,
+		hint: `Use one of: ${allowed.join(", ")}`,
+	})
+}
+
 export function redactPlaca(placa: string): string {
 	return `${placa.slice(0, 3)}***`
 }

@@ -7,7 +7,7 @@ import { appendAudit } from "../cli/safety/audit-log.ts"
 import { assertAllowed } from "../cli/safety/trust-ladder.ts"
 import { color } from "../lib/ui/color.ts"
 import { now, requestId } from "../utils/id.ts"
-import { normalizeRuc, redactRuc } from "../validation/input.ts"
+import { normalizeChoice, normalizeRuc, redactRuc } from "../validation/input.ts"
 import { applyFields, legalEnvelope } from "../workflows/common.ts"
 import { PORTALS } from "../workflows/portals.ts"
 
@@ -24,6 +24,11 @@ export function createEmpresaCommand(): Command {
 				const flags = parseGlobalFlags({ ...parent, ...opts })
 				const params = parseParams(opts.params)
 				const ruc = normalizeRuc(readParam(params, opts, "ruc"))
+				normalizeChoice(readParam(params, opts, "source"), "source", [
+					"auto",
+					"sprl",
+					"publicidad",
+				] as const)
 				assertAllowed("read-only-regulated", flags.purpose)
 				const id = requestId()
 				const payload = {
