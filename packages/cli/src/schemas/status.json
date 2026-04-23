@@ -1,0 +1,13 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SunarpStatus",
+	"description": "Connectivity and sanitized identity status for sunarp-cli.",
+	"type": "object",
+	"required": ["ok", "identity", "portal", "meta"],
+	"properties": {
+		"ok": { "type": "boolean" },
+		"identity": { "type": "object" },
+		"portal": { "type": "object" },
+		"meta": { "type": "object" }
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SunarpPartidaResult",
+	"description": "Partida registral access preflight envelope.",
+	"type": "object",
+	"required": ["ok", "dryRun", "status", "input", "partida", "portal"],
+	"properties": {
+		"ok": { "type": "boolean" },
+		"dryRun": { "type": "boolean" },
+		"status": {
+			"type": "string",
+			"enum": [
+				"available",
+				"would-check",
+				"requires_login",
+				"requires_payment",
+				"not_found",
+				"needs_recon"
+			]
+		},
+		"input": { "type": "object" },
+		"partida": { "type": ["object", "null"] },
+		"portal": { "type": "object" },
+		"meta": { "type": "object" }
+	}
+}

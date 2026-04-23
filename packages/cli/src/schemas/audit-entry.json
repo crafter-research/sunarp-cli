@@ -1,0 +1,16 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SunarpAuditEntry",
+	"description": "Local redacted audit entry.",
+	"type": "object",
+	"required": ["ts", "cmd", "trust", "args", "dryRun", "result", "requestId"],
+	"properties": {
+		"ts": { "type": "string" },
+		"cmd": { "type": "string" },
+		"trust": { "type": "string" },
+		"args": { "type": "object" },
+		"dryRun": { "type": "boolean" },
+		"result": { "type": "string" },
+		"requestId": { "type": "string" }
+	}
+}

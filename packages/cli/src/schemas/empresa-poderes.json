@@ -1,0 +1,27 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SunarpEmpresaPoderes",
+	"description": "Company powers lookup envelope by RUC.",
+	"type": "object",
+	"required": ["ok", "dryRun", "status", "input", "empresa", "provenance"],
+	"properties": {
+		"ok": { "type": "boolean" },
+		"dryRun": { "type": "boolean" },
+		"status": {
+			"type": "string",
+			"enum": [
+				"found",
+				"not_found",
+				"would-query",
+				"requires_login",
+				"requires_payment",
+				"needs_recon"
+			]
+		},
+		"input": { "type": "object" },
+		"empresa": { "type": ["object", "null"] },
+		"provenance": { "type": "object" },
+		"legal": { "type": "object" },
+		"meta": { "type": "object" }
+	}
+}

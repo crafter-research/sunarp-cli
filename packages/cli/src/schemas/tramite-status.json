@@ -1,0 +1,29 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SunarpTramiteStatus",
+	"description": "Registration title status envelope through Siguelo Plus.",
+	"type": "object",
+	"required": ["ok", "dryRun", "status", "input", "tramite", "provenance"],
+	"properties": {
+		"ok": { "type": "boolean" },
+		"dryRun": { "type": "boolean" },
+		"status": {
+			"type": "string",
+			"enum": [
+				"presentado",
+				"en_calificacion",
+				"observado",
+				"inscrito",
+				"tachado",
+				"liquidado",
+				"not_found",
+				"would-query",
+				"needs_recon"
+			]
+		},
+		"input": { "type": "object" },
+		"tramite": { "type": ["object", "null"] },
+		"provenance": { "type": "object" },
+		"meta": { "type": "object" }
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SunarpPublicidadRequest",
+	"description": "Publicidad registral request preflight envelope.",
+	"type": "object",
+	"required": ["ok", "dryRun", "status", "request", "requirements", "nextSteps"],
+	"properties": {
+		"ok": { "type": "boolean" },
+		"dryRun": { "type": "boolean" },
+		"status": {
+			"type": "string",
+			"enum": [
+				"would-request",
+				"missing_fields",
+				"requires_login",
+				"requires_payment",
+				"unsupported"
+			]
+		},
+		"request": { "type": "object" },
+		"requirements": { "type": "object" },
+		"nextSteps": { "type": "array", "items": { "type": "string" } },
+		"meta": { "type": "object" }
+	}
+}

@@ -1,0 +1,34 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"title": "SunarpVehiculoConsulta",
+	"description": "Vehicle registry query envelope by placa.",
+	"type": "object",
+	"required": ["ok", "dryRun", "status", "input", "vehicle", "provenance", "legal", "meta"],
+	"properties": {
+		"ok": { "type": "boolean" },
+		"dryRun": { "type": "boolean" },
+		"status": {
+			"type": "string",
+			"enum": [
+				"found",
+				"not_found",
+				"would-query",
+				"blocked_by_captcha",
+				"needs_recon",
+				"portal_error"
+			]
+		},
+		"input": {
+			"type": "object",
+			"required": ["placa", "placaRedacted"],
+			"properties": {
+				"placa": { "type": "string" },
+				"placaRedacted": { "type": "string" }
+			}
+		},
+		"vehicle": { "type": ["object", "null"] },
+		"provenance": { "type": "object" },
+		"legal": { "type": "object" },
+		"meta": { "type": "object" }
+	}
+}

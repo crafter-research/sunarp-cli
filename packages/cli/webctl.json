@@ -1,0 +1,116 @@
+{
+	"meta": {
+		"siteName": "www-gob-pe",
+		"displayName": "Superintendencia Nacional de los Registros Públicos - SUNARP - Plataforma del Estado Peruano",
+		"sourceUrl": "https://www.gob.pe/",
+		"irVersion": "0.1.0"
+	},
+	"provenance": {
+		"generatedAt": "1776907446",
+		"technique": "http",
+		"classifierBucket": "HttpOnly",
+		"probeDurationSec": 0
+	},
+	"operations": [
+		{
+			"commandPath": ["root"],
+			"summary": "Root endpoint",
+			"description": "Root endpoint",
+			"operationKind": "read",
+			"transport": {
+				"kind": "http",
+				"endpointIndex": 0
+			}
+		},
+		{
+			"commandPath": ["flows-json"],
+			"summary": "flows json",
+			"description": "flows json",
+			"operationKind": "read",
+			"transport": {
+				"kind": "http",
+				"endpointIndex": 1
+			}
+		},
+		{
+			"commandPath": ["tramites-json"],
+			"summary": "tramites json",
+			"description": "tramites json",
+			"operationKind": "read",
+			"transport": {
+				"kind": "http",
+				"endpointIndex": 2
+			}
+		},
+		{
+			"commandPath": ["collect"],
+			"summary": "collect",
+			"description": "collect",
+			"operationKind": "write",
+			"transport": {
+				"kind": "http",
+				"endpointIndex": 3
+			}
+		},
+		{
+			"commandPath": ["g", "collect"],
+			"summary": "g collect",
+			"description": "g collect",
+			"operationKind": "write",
+			"transport": {
+				"kind": "http",
+				"endpointIndex": 4
+			}
+		}
+	],
+	"http": {
+		"endpoints": [
+			{
+				"namespace": ["root"],
+				"method": "GET",
+				"path": "/",
+				"description": "Root endpoint",
+				"operationKind": "read",
+				"sampleRequestContentType": null,
+				"sampleResponseContentType": "text/html; charset=utf-8"
+			},
+			{
+				"namespace": ["flows-json"],
+				"method": "GET",
+				"path": "/flows.json",
+				"description": "flows json",
+				"operationKind": "read",
+				"sampleRequestContentType": null,
+				"sampleResponseContentType": "application/json"
+			},
+			{
+				"namespace": ["tramites-json"],
+				"method": "GET",
+				"path": "/tramites.json",
+				"description": "tramites json",
+				"operationKind": "read",
+				"sampleRequestContentType": null,
+				"sampleResponseContentType": "application/json"
+			},
+			{
+				"namespace": ["collect"],
+				"method": "POST",
+				"path": "/collect",
+				"description": "collect",
+				"operationKind": "write",
+				"sampleRequestContentType": "text/plain",
+				"sampleResponseContentType": "text/plain"
+			},
+			{
+				"namespace": ["g", "collect"],
+				"method": "POST",
+				"path": "/g/collect?v={v}&tid={tid}&gtm={gtm}&_p={_p}&gcd={gcd}&npa={npa}&dma={dma}&are={are}&cid={cid}&frm={frm}&pscdl={pscdl}&rcb={rcb}&sr={sr}&uaa={uaa}&uab={uab}&uafvl={uafvl}&uam={uam}&uamb={uamb}&uap={uap}&uapv={uapv}&uaw={uaw}&ul={ul}&_s={_s}&tag_exp={tag_exp}&sid={sid}&sct={sct}&seg={seg}&dl={dl}&dr={dr}&dt={dt}&en={en}&_fv={_fv}&_ss={_ss}&tfd={tfd}",
+				"description": "g collect",
+				"operationKind": "write",
+				"sampleRequestContentType": null,
+				"sampleResponseContentType": "text/plain"
+			}
+		]
+	},
+	"ax": null
+}
